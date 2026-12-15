@@ -1,0 +1,44 @@
+name: test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # bgzip and tabix
+      - run: sudo apt-get update && sudo apt-get install -y tabix
+
+      - run: pip install .
+
+      - name: Run all commands
+        run: |
+          for genome_id in hg19 hg38 mm10; do
+            for gene_model in refseq gencode; do
+              prefix=${genome_id}.${gene_model}
+              for command in gene exon coding junction; do
+                annot_utils ${command} ${prefix}.${command}.bed.gz --genome_id ${genome_id} --gene_model ${gene_model}
+                annot_utils ${command} ${prefix}.${command}.grc.bed.gz --genome_id ${genome_id} --gene_model ${gene_model} --grc --add_transcript_id
+              done
+              annot_utils boundary ${prefix}.boundary.bed.gz --genome_id ${genome_id} --gene_model ${gene_model}
+              annot_utils boundary ${prefix}.boundary.grc.bed.gz --genome_id ${genome_id} --gene_model ${gene_model} --grc
+            done
+          done
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: docker build -f docker/Dockerfile -t annot_utils .
+
+      - run: docker run --rm annot_utils sh -c "annot_utils gene gene.bed.gz && annot_utils boundary boundary.bed.gz --grc"

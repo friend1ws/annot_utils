@@ -52,6 +52,7 @@ This package is tested on Python 3.11, 3.12, 3.13 and 3.14.
 For `ncbiRefSeqCurated`, only NM_ and NR_ records are kept.
 For GENCODE, the basic set is used.
 The default gene model of all the commands is gencode (it was refseq until v0.3.1).
+The default genome of all the commands is hg38 from v0.4.1 (it was hg19).
 For both gene models, the name column is the gene symbol, or `symbol(transcript ID)` with `--add_transcript_id`
 (e.g., `TP53(NM_000546.6)` for refseq and `TP53(ENST00000269305.9)` for gencode).
 Transcript IDs include the version suffix.

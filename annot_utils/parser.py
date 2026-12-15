@@ -27,7 +27,7 @@ def create_parser():
     gene.add_argument("--grc", default = False, action = 'store_true',
                       help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
 
-    gene.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
+    gene.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg38",
                       help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
     gene.add_argument("--add_transcript_id", default = False, action = 'store_true',
@@ -50,7 +50,7 @@ def create_parser():
     exon.add_argument("--grc", default = False, action = 'store_true',
                   help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
 
-    exon.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
+    exon.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg38",
                   help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
     exon.add_argument("--add_transcript_id", default = False, action = 'store_true',
@@ -73,7 +73,7 @@ def create_parser():
     coding.add_argument("--grc", default = False, action = 'store_true',
                         help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
 
-    coding.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
+    coding.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg38",
                         help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
     coding.add_argument("--add_transcript_id", default = False, action = 'store_true',
@@ -97,7 +97,7 @@ def create_parser():
     junction.add_argument("--grc", default = False, action = 'store_true',
                           help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
 
-    junction.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
+    junction.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg38",
                           help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
     junction.add_argument("--add_transcript_id", default = False, action = 'store_true',
@@ -118,7 +118,7 @@ def create_parser():
     boundary.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "gencode",
                           help = "gene model (default: %(default)s)")
 
-    boundary.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
+    boundary.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg38",
                           help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
     boundary.add_argument("--grc", default = False, action = 'store_true',
@@ -142,7 +142,7 @@ def create_parser():
     simple_repeat.add_argument("output_path", metavar = "simple_repeat.bed.gz", default = None, type = str,
                                help = "the path to the output")
 
-    simple_repeat.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
+    simple_repeat.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg38",
                                help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
     simple_repeat.add_argument("--grc", default = False, action = 'store_true',

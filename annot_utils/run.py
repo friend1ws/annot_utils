@@ -4,27 +4,27 @@ from . import gene, exon, coding, junction, boundary, simple_repeat
 
 def gene_main(args):
 
-    gene.make_gene_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_ref_id)
+    gene.make_gene_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_transcript_id)
 
 
 def exon_main(args):
 
-    exon.make_exon_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_ref_id)
+    exon.make_exon_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_transcript_id)
 
 
 def coding_main(args):
 
-    coding.make_coding_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_ref_id)
+    coding.make_coding_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_transcript_id)
 
 
 def junction_main(args):
 
-    junction.make_junc_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_ref_id)
+    junction.make_junc_info(args.output_path, args.gene_model, args.genome_id, args.grc, args.add_transcript_id)
 
 
 def boundary_main(args):
 
-    boundary.make_boundary_info(args.output_path, args.genome_id, args.grc, args.donor_size, args.acceptor_size)
+    boundary.make_boundary_info(args.output_path, args.genome_id, args.grc, args.donor_size, args.acceptor_size, args.gene_model)
 
 
 def simple_repeat_main(args):

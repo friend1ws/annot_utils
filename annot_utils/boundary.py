@@ -4,14 +4,15 @@ from __future__ import print_function
 import gzip, subprocess
 from . import chr_name, utils
 
-def make_boundary_info(output_file, genome_id, is_grc, donor_size, acceptor_size):
+# gene_model is the last argument, because existing callers (intron_retention_utils) pass the others by position
+def make_boundary_info(output_file, genome_id, is_grc, donor_size, acceptor_size, gene_model = "gencode"):
 
     # create UCSC to GRC chr name corresponding table
     ucsc2grc = {}
     if is_grc:
         ucsc2grc = chr_name.make_ucsc2grc(genome_id)
 
-    ucsc_gene_file = utils.set_ucsc_gene_file(genome_id, "refseq")
+    ucsc_gene_file = utils.set_ucsc_gene_file(genome_id, gene_model)
 
 
     donor_size_exon, donor_size_intron = [int(x) for x in donor_size.split(',')]
@@ -83,7 +84,7 @@ def make_boundary_info(output_file, genome_id, is_grc, donor_size, acceptor_size
     subprocess.check_call(["bgzip", "-f", "-c", output_file + ".sorted.tmp"], stdout = hout)
     hout.close()
 
-    subprocess.check_call(["tabix", "-p", "bed", output_file])
+    subprocess.check_call(["tabix", "-f", "-p", "bed", output_file])
 
     subprocess.check_call(["rm", "-rf", output_file + ".unsorted.tmp"])
     subprocess.check_call(["rm", "-rf", output_file + ".sorted.tmp"])

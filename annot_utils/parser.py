@@ -21,8 +21,8 @@ def create_parser():
     gene.add_argument("output_path", metavar = "gene.bed.gz", default = None, type = str,
                       help = "the path to the output")
 
-    gene.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "refseq",
-                       help = "gene model (refGene or ensGene) (default: %(default)s)")
+    gene.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "gencode",
+                       help = "gene model (default: %(default)s)")
 
     gene.add_argument("--grc", default = False, action = 'store_true',
                       help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
@@ -30,8 +30,8 @@ def create_parser():
     gene.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
                       help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
-    gene.add_argument("--add_ref_id", default = False, action = 'store_true',
-                      help = "add refGene ID to the annotation bed file (default: %(default)s)")
+    gene.add_argument("--add_transcript_id", default = False, action = 'store_true',
+                      help = "add transcript ID to the gene symbol, e.g., TP53(NM_000546.6) (default: %(default)s)")
 
     gene.set_defaults(func = gene_main)
 
@@ -44,8 +44,8 @@ def create_parser():
     exon.add_argument("output_path", metavar = "exon.bed.gz", default = None, type = str,
                   help = "the path to the output")
 
-    exon.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "refseq",
-                   help = "gene model (refGene or ensGene) (default: %(default)s)")
+    exon.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "gencode",
+                   help = "gene model (default: %(default)s)")
 
     exon.add_argument("--grc", default = False, action = 'store_true',
                   help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
@@ -53,8 +53,8 @@ def create_parser():
     exon.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
                   help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
-    exon.add_argument("--add_ref_id", default = False, action = 'store_true',
-                  help = "add refGene ID to the annotation bed file (default: %(default)s)")
+    exon.add_argument("--add_transcript_id", default = False, action = 'store_true',
+                  help = "add transcript ID to the gene symbol, e.g., TP53(NM_000546.6) (default: %(default)s)")
 
     exon.set_defaults(func = exon_main)
 
@@ -67,8 +67,8 @@ def create_parser():
     coding.add_argument("output_path", metavar = "coding.bed.gz", default = None, type = str,
                         help = "the path to the output")
 
-    coding.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "refseq",
-                        help = "gene model (refGene or ensGene) (default: %(default)s)")
+    coding.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "gencode",
+                        help = "gene model (default: %(default)s)")
 
     coding.add_argument("--grc", default = False, action = 'store_true',
                         help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
@@ -76,8 +76,8 @@ def create_parser():
     coding.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
                         help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
-    coding.add_argument("--add_ref_id", default = False, action = 'store_true',
-                        help = "add refGene ID to the annotation bed file (default: %(default)s)")
+    coding.add_argument("--add_transcript_id", default = False, action = 'store_true',
+                        help = "add transcript ID to the gene symbol, e.g., TP53(NM_000546.6) (default: %(default)s)")
 
     coding.set_defaults(func = coding_main)
 
@@ -91,8 +91,8 @@ def create_parser():
     junction.add_argument("output_path", metavar = "junction.bed.gz", default = None, type = str,
                           help = "the path to the output")
 
-    junction.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "refseq",
-                          help = "gene model (refGene or ensGene) (default: %(default)s)")
+    junction.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "gencode",
+                          help = "gene model (default: %(default)s)")
 
     junction.add_argument("--grc", default = False, action = 'store_true',
                           help = "convert chromosome names to Genome Reference Consortium nomenclature (default: %(default)s)")
@@ -100,8 +100,8 @@ def create_parser():
     junction.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
                           help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")
 
-    junction.add_argument("--add_ref_id", default = False, action = 'store_true',
-                          help = "add refGene ID to the annotation bed file (default: %(default)s)")
+    junction.add_argument("--add_transcript_id", default = False, action = 'store_true',
+                          help = "add transcript ID to the gene symbol, e.g., TP53(NM_000546.6) (default: %(default)s)")
 
     junction.set_defaults(func = junction_main)
 
@@ -114,6 +114,9 @@ def create_parser():
 
     boundary.add_argument("output_path", metavar = "boudary.bed.gz", default = None, type = str,
                           help = "the path to the output")
+
+    boundary.add_argument("--gene_model", choices = ["refseq", "gencode"], default = "gencode",
+                          help = "gene model (default: %(default)s)")
 
     boundary.add_argument("--genome_id", choices = ["hg19", "hg38", "mm10"], default = "hg19",
                           help = "the genome id used for selecting UCSC-GRC chromosome name corresponding files (default: %(default)s)")

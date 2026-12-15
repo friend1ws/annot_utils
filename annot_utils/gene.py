@@ -1,10 +1,10 @@
 #! /usr/bin/env python
 
 from __future__ import print_function
-import sys, gzip, subprocess 
+import gzip, subprocess
 from . import chr_name, utils
 
-def make_gene_info(output_file, gene_model, genome_id, is_grc, add_ref_id):
+def make_gene_info(output_file, gene_model, genome_id, is_grc, add_transcript_id):
 
     # create UCSC to GRC chr name corresponding table
     ucsc2grc = {}
@@ -31,21 +31,12 @@ def make_gene_info(output_file, gene_model, genome_id, is_grc, add_ref_id):
             gene_end = F[5]
             strand = F[3]
             symbol = F[12]
-            exon_starts = F[9].split(',')
-            exon_ends = F[10].split(',')
 
 
-            gene_print_name = "---"
-            if gene_model == "refseq":
-                if add_ref_id:
-                    gene_print_name = symbol + '(' + gene_id + ')'
-                else:
-                    gene_print_name = symbol
-            elif gene_model == "gencode":
-                gene_print_name = gene_id
+            if add_transcript_id:
+                gene_print_name = symbol + '(' + gene_id + ')'
             else:
-                print("the value of gene_model should be refseq or gencode", file = sys.stderr)
-                sys.exit(1)
+                gene_print_name = symbol
 
             key = chr + '\t' + gene_start + '\t' + gene_end
             print(key + '\t' + gene_print_name + '\t' + "0" + '\t' + strand, file = hout)
@@ -61,7 +52,7 @@ def make_gene_info(output_file, gene_model, genome_id, is_grc, add_ref_id):
     subprocess.check_call(["bgzip", "-f", "-c", output_file + ".sorted.tmp"], stdout = hout)
     hout.close()
 
-    subprocess.check_call(["tabix", "-p", "bed", output_file])
+    subprocess.check_call(["tabix", "-f", "-p", "bed", output_file])
 
 
     subprocess.check_call(["rm", "-rf", output_file + ".unsorted.tmp"])

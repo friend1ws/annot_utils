@@ -1,17 +1,18 @@
 #! /usr/bin/env python
 
 from __future__ import print_function
-import sys, pkg_resources 
+import os, sys
+from .utils import data_dir
 
 
 def make_ucsc2grc(genome_id):
 
     if genome_id == "hg19":
-        sequence_report = pkg_resources.resource_filename("annot_utils", "data/hg19/GCF_000001405.13.assembly.txt")
+        sequence_report = os.path.join(data_dir, "hg19/GCF_000001405.13.assembly.txt")
     elif genome_id == "hg38":
-        sequence_report = pkg_resources.resource_filename("annot_utils", "data/hg38/GCF_000001405.26.assembly.txt")
+        sequence_report = os.path.join(data_dir, "hg38/GCF_000001405.26.assembly.txt")
     elif genome_id == "mm10":
-        sequence_report = pkg_resources.resource_filename("annot_utils", "data/mm10/GCF_000001635.20.assembly.txt")
+        sequence_report = os.path.join(data_dir, "mm10/GCF_000001635.20.assembly.txt")
     else:
         print("genome_id shoud be hg19, hg38 or mm10", file = sys.stderr)
         sys.exit(1)

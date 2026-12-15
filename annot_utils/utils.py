@@ -1,30 +1,29 @@
 #! /usr/bin/env python
 
-import sys, pkg_resources, gzip, logging
+import os, sys, gzip
 
 from .logger import get_logger
 logger = get_logger()
+
+data_dir = os.path.join(os.path.dirname(__file__), "data")
 
 def set_ucsc_gene_file(genome_id, gene_model):
  
     if genome_id == "hg19":
         if gene_model == "refseq":
-            ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/hg19/refGene.txt.gz")
+            ucsc_gene_file = os.path.join(data_dir, "hg19/ncbiRefSeqCurated.txt.gz")
         elif gene_model == "gencode":
-            # ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/hg19/wgEncodeGencodeBasicV19.txt.gz")
-            ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/hg19/wgEncodeGencodeCompV31lift37.txt.gz")
+            ucsc_gene_file = os.path.join(data_dir, "hg19/wgEncodeGencodeBasicV46lift37.txt.gz")
     elif genome_id == "hg38":
         if gene_model == "refseq":
-            ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/hg38/refGene.txt.gz")
+            ucsc_gene_file = os.path.join(data_dir, "hg38/ncbiRefSeqCurated.txt.gz")
         elif gene_model == "gencode":
-            # ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/hg38/wgEncodeGencodeBasicV24.txt.gz")
-            ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/hg38/wgEncodeGencodeCompV31.txt.gz")
+            ucsc_gene_file = os.path.join(data_dir, "hg38/wgEncodeGencodeBasicV46.txt.gz")
     elif genome_id == "mm10":
         if gene_model == "refseq":
-            ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/mm10/refGene.txt.gz")
+            ucsc_gene_file = os.path.join(data_dir, "mm10/ncbiRefSeqCurated.txt.gz")
         elif gene_model == "gencode":
-            # ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/mm10/wgEncodeGencodeBasicVM9.txt.gz")
-            ucsc_gene_file = pkg_resources.resource_filename("annot_utils", "data/mm10/wgEncodeGencodeCompVM22.txt.gz")
+            ucsc_gene_file = os.path.join(data_dir, "mm10/wgEncodeGencodeBasicVM25.txt.gz")
     else:
         logger.error("genome_id shoud be hg19, hg38 or mm10.")
         sys.exit(1)
@@ -82,11 +81,10 @@ def grc_check(input_file, columns = [0], sep = '\t'):
     elif ucsc_flag == False and grc_flag == True:
         return True
     else:
-        logging.warning("No keys with valid chromosome names in " + input_file)
+        logger.warning("No keys with valid chromosome names in " + input_file)
         return True
 
 
 if __name__ == "__main__":
-    import sys
     grc_check(sys.argv[1], [int(sys.argv[2])])
 

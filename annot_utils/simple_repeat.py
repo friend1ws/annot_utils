@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 
 from __future__ import print_function
-import sys, gzip, subprocess, pkg_resources 
+import os, sys, gzip, subprocess
 from . import chr_name, utils
 
 def make_simple_repeat_info(output_file, genome_id, is_grc):
@@ -12,11 +12,11 @@ def make_simple_repeat_info(output_file, genome_id, is_grc):
         ucsc2grc = chr_name.make_ucsc2grc(genome_id)
 
     if genome_id == "hg19":
-        simple_repeat_file = pkg_resources.resource_filename("annot_utils", "data/hg19/simpleRepeat.txt.gz")
+        simple_repeat_file = os.path.join(utils.data_dir, "hg19/simpleRepeat.txt.gz")
     elif genome_id == "hg38":
-        simple_repeat_file = pkg_resources.resource_filename("annot_utils", "data/hg38/simpleRepeat.txt.gz")
+        simple_repeat_file = os.path.join(utils.data_dir, "hg38/simpleRepeat.txt.gz")
     elif genome_id == "mm10":
-        simple_repeat_file = pkg_resources.resource_filename("annot_utils", "data/mm10/simpleRepeat.txt.gz")
+        simple_repeat_file = os.path.join(utils.data_dir, "mm10/simpleRepeat.txt.gz")
     else:
         print("genome_id shoud be hg19, hg38 or mm10", file =  sys.stderr)
         sys.exit(1)
@@ -48,7 +48,7 @@ def make_simple_repeat_info(output_file, genome_id, is_grc):
     subprocess.check_call(["bgzip", "-f", "-c", output_file + ".sorted.tmp"], stdout = hout)
     hout.close()
 
-    subprocess.check_call(["tabix", "-p", "bed", output_file])
+    subprocess.check_call(["tabix", "-f", "-p", "bed", output_file])
 
 
     subprocess.check_call(["rm", "-rf", output_file + ".unsorted.tmp"])

@@ -1,46 +1,37 @@
 #! /usr/bin/env bash
 
-# create corresponding table for GRCh name and UCSC name
+# Download the gene model files from the UCSC genome browser into ../annot_utils/data/
+# Usage: bash prep_data.sh   (run from the resource/ directory)
 
-if [ ! -d ../annot_utils/data/hg19 ]
-then
-    mkdir -p ../annot_utils/data/hg19
-fi
+set -eu
 
-if [ ! -d ../annot_utils/data/hg38 ]
-then
-    mkdir -p ../annot_utils/data/hg38
-fi
+UCSC=https://hgdownload.soe.ucsc.edu/goldenPath
 
-if [ ! -d ../annot_utils/data/mm10 ]
-then
-    mkdir -p ../annot_utils/data/mm10
-fi
+prep_gene_model() {
 
+    genome_id=$1
+    gencode_table=$2
 
-# for GRCh37 (hg19)
-wget http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz
-# wget http://hgdownload.cse.ucsc.edu/goldenPath/hg19/database/wgEncodeGencodeBasicV19.txt.gz 
-wget http://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/wgEncodeGencodeCompV31lift37.txt.gz
-mv refGene.txt.gz ../annot_utils/data/hg19
-# mv wgEncodeGencodeBasicV19.txt.gz ../annot_utils/data/hg19
-mv wgEncodeGencodeCompV31lift37.txt.gz ../annot_utils/data/hg19
+    data_dir=../annot_utils/data/${genome_id}
+    mkdir -p ${data_dir}
 
-# for GRCh38 (hg38)
-wget http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/refGene.txt.gz
-# wget http://hgdownload.cse.ucsc.edu/goldenPath/hg38/database/wgEncodeGencodeBasicV28.txt.gz
-wget http://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/wgEncodeGencodeCompV31.txt.gz 
-mv refGene.txt.gz ../annot_utils/data/hg38
-# mv wgEncodeGencodeBasicV28.txt.gz ../annot_utils/data/hg38
-mv wgEncodeGencodeCompV31.txt.gz ../annot_utils/data/hg38
+    # RefSeq: refGene has not been updated at UCSC since 2020-08, so ncbiRefSeqCurated is used instead
+    curl -sSf -o ncbiRefSeqCurated.${genome_id}.txt.gz ${UCSC}/${genome_id}/database/ncbiRefSeqCurated.txt.gz
 
-# for GRCm38 (mm10)
-wget http://hgdownload.cse.ucsc.edu/goldenPath/mm10/database/refGene.txt.gz
-# wget http://hgdownload.cse.ucsc.edu/goldenPath/mm10/database/wgEncodeGencodeBasicVM18.txt.gz  
-wget http://hgdownload.soe.ucsc.edu/goldenPath/mm10/database/wgEncodeGencodeCompVM22.txt.gz
-mv refGene.txt.gz ../annot_utils/data/mm10
-# mv wgEncodeGencodeBasicVM18.txt.gz ../annot_utils/data/mm10
-mv wgEncodeGencodeCompVM22.txt.gz ../annot_utils/data/mm10
+    # Keep only NM_ and NR_ records (drops the YP_/NP_ records on chrM)
+    zcat ncbiRefSeqCurated.${genome_id}.txt.gz > ncbiRefSeqCurated.${genome_id}.txt
+    awk -F'\t' '$2 ~ /^N[MR]_/' ncbiRefSeqCurated.${genome_id}.txt > ncbiRefSeqCurated.${genome_id}.filt.txt
+    gzip -n -c ncbiRefSeqCurated.${genome_id}.filt.txt > ${data_dir}/ncbiRefSeqCurated.txt.gz
 
+    rm ncbiRefSeqCurated.${genome_id}.txt.gz ncbiRefSeqCurated.${genome_id}.txt ncbiRefSeqCurated.${genome_id}.filt.txt
 
+    # GENCODE: the basic set (full-length transcripts) is used, not the comprehensive set
+    curl -sSf -o ${data_dir}/${gencode_table}.txt.gz ${UCSC}/${genome_id}/database/${gencode_table}.txt.gz
 
+}
+
+# GENCODE V46 is the last release before the number of transcripts grows sharply (V47 and later).
+# VM25 is the last release for mm10.
+prep_gene_model hg19 wgEncodeGencodeBasicV46lift37
+prep_gene_model hg38 wgEncodeGencodeBasicV46
+prep_gene_model mm10 wgEncodeGencodeBasicVM25
